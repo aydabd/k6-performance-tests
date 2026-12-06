@@ -4,24 +4,41 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const k6RuntimeDockerfile = 'Dockerfile';
 const dockerfiles = [
-    'Dockerfile',
+    k6RuntimeDockerfile,
     'simple-k6-test-template/Dockerfile',
     'simple-k6-websocket-test/Dockerfile',
     'agents-pipeline-test/Dockerfile',
     'business-flow-template/Dockerfile',
 ];
 
+const pinnedK6RuntimeImage = /^FROM grafana\/k6:\d+\.\d+\.\d+$/m;
+const pinnedBaseImage = /(?:k6-template-influxdb-base:|BASE_IMAGE_VERSION=)\d+\.\d+\.\d+/;
+
 function readRepositoryFile(filePath) {
     return fs.readFileSync(path.join(repositoryRoot, filePath), 'utf8');
 }
 
 describe('OTLP runtime contract', () => {
-    it('uses the pinned official k6 runtime without legacy output configuration', () => {
+    it('pins the official k6 runtime to an exact version', () => {
+        const contents = readRepositoryFile(k6RuntimeDockerfile);
+
+        expect(contents, k6RuntimeDockerfile).toMatch(pinnedK6RuntimeImage);
+    });
+
+    it('pins every derived image to an exact base image version', () => {
+        for (const filePath of dockerfiles.slice(1)) {
+            const contents = readRepositoryFile(filePath);
+
+            expect(contents, filePath).toMatch(pinnedBaseImage);
+        }
+    });
+
+    it('avoids legacy output configuration and floating tags', () => {
         for (const filePath of dockerfiles) {
             const contents = readRepositoryFile(filePath);
 
-            expect(contents, filePath).toContain('2.3.0');
             expect(contents, filePath).not.toMatch(/xk6|K6_OUT|K6_INFLUXDB|latest/);
         }
     });
