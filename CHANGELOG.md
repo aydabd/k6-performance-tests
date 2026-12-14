@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.6.3](https://github.com/aydabd/k6-performance-tests/compare/v2.6.2...v2.6.3) (2026-12-14)
+
+
+### Miscellaneous
+
+* **deps-dev:** Bump cross-spawn ([0ea7074](https://github.com/aydabd/k6-performance-tests/commit/0ea707468e3a3dd51605a82dc570a5ea75920432))
+* **deps-dev:** Bump cross-spawn from 7.0.6 to 7.1.2 in the npm_and_yarn group across 1 directory ([#196](https://github.com/aydabd/k6-performance-tests/issues/196)) ([0ea7074](https://github.com/aydabd/k6-performance-tests/commit/0ea707468e3a3dd51605a82dc570a5ea75920432))
+* **deps-dev:** Bump eslint from 10.13.0 to 10.16.0 ([#194](https://github.com/aydabd/k6-performance-tests/issues/194)) ([1ad5903](https://github.com/aydabd/k6-performance-tests/commit/1ad5903ac552d68b72a1516c743358f2dd8423a0))
+* **deps-dev:** Bump eslint-plugin-jsdoc from 65.4.2 to 65.4.5 ([#183](https://github.com/aydabd/k6-performance-tests/issues/183)) ([1d1cf46](https://github.com/aydabd/k6-performance-tests/commit/1d1cf464d1fc2a15a7eaf1294bdf51a6c21f5c89))
+* **deps-dev:** Bump markdownlint-cli from 0.50.0 to 0.50.1 ([#192](https://github.com/aydabd/k6-performance-tests/issues/192)) ([7b4d278](https://github.com/aydabd/k6-performance-tests/commit/7b4d2782091771f433653a4fa3530cba5f2f8e34))
+* **deps-dev:** Bump vitest from 5.0.5 to 5.1.0 ([#185](https://github.com/aydabd/k6-performance-tests/issues/185)) ([4b55f49](https://github.com/aydabd/k6-performance-tests/commit/4b55f4934c9d3a34460215397c18ae47f4a16879))
+
 ## [2.6.2](https://github.com/aydabd/k6-performance-tests/compare/v2.6.1...v2.6.2) (2026-11-08)
 
 
